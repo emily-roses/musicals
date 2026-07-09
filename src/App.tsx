@@ -13,9 +13,9 @@ function App() {
   >("descending");
   const [searchText, setSearchText] = useState("");
 
-  const descendingSort = (a: AllMusicalData, b: AllMusicalData) =>
+  const descendingSort = (a: MusicalData, b: MusicalData) =>
     b.info.premiered.getTime() - a.info.premiered.getTime();
-  const ascendingSort = (a: AllMusicalData, b: AllMusicalData) =>
+  const ascendingSort = (a: MusicalData, b: MusicalData) =>
     a.info.premiered.getTime() - b.info.premiered.getTime();
   const randomSort = () => 0.5 - Math.random();
 
@@ -56,13 +56,13 @@ function App() {
   );
 }
 
-export interface AllMusicalData {
+export interface MusicalData {
   info: Musical;
   data: SpotifyApi.AlbumObjectFull;
 }
 
 function useFetchMusicals(musicals: Musical[]) {
-  const [musicalData, setMusicalData] = useState<AllMusicalData[]>([]);
+  const [musicalData, setMusicalData] = useState<MusicalData[]>([]);
 
   useEffect(() => {
     fetchMusicalData(musicals);
@@ -79,7 +79,7 @@ function useFetchMusicals(musicals: Musical[]) {
         return {
           info: musicalInfo,
           data: data.find((album) => album.id == musicalInfo.spotifyID),
-        } as AllMusicalData;
+        } as MusicalData;
       }),
     );
   };
