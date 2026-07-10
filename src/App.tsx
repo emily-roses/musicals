@@ -6,7 +6,6 @@ import FooterBar from "./components/FooterBar";
 import MusicalCard from "./components/MusicalCard";
 
 function App() {
-  console.log("test");
   const musicalData = useFetchMusicals(musicals);
   const [sortType, setSortType] = useState<
     "descending" | "ascending" | "random"
@@ -65,12 +64,13 @@ function useFetchMusicals(musicals: Musical[]) {
   const [musicalData, setMusicalData] = useState<MusicalData[]>([]);
 
   useEffect(() => {
+    console.log("fetching");
     fetchMusicalData(musicals);
   }, [musicals]);
 
   const fetchMusicalData = async (musicals: Musical[]) => {
     let ids = musicals.map((musical) => musical.spotifyID);
-    const response = await fetch(`/.netlify/functions/getMusicals?id=${ids}`);
+    const response = await fetch(`/fetchMusicals?id=${ids}`);
     const data: SpotifyApi.AlbumObjectFull[] = await response.json();
     console.log(data);
 

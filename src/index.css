@@ -7,7 +7,7 @@ body {
     "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-image: url(./theater_background.jpg);
+  background-image: url(/theater_background.jpg);
   background-position: center;
   background-size: cover;
   background-attachment: fixed;

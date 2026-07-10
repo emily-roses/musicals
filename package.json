@@ -2,7 +2,9 @@
   "name": "musicals",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "dependencies": {
+    "@netlify/functions": "^5.3.0",
     "@tailwindcss/vite": "^4.3.2",
     "dotenv": "^17.4",
     "node-fetch": "^3.3",
@@ -31,13 +33,13 @@
   },
   "devDependencies": {
     "@tsconfig/vite-react": "^8.0.6",
-    "autoprefixer": "^10.5.2",
-    "vite": "^8.1.4",
-    "@types/node": "^26.1",
+    "@types/node": "^26.1.1",
     "@types/node-fetch": "^2.6",
-    "@types/spotify-web-api-node": "^5.0.11",
     "@types/react": "^19.2",
     "@types/react-dom": "^19.2",
-    "@types/spotify-api": "^0.0.7"
+    "@types/spotify-api": "^0.0.7",
+    "@types/spotify-web-api-node": "^5.0.11",
+    "autoprefixer": "^10.5.2",
+    "vite": "^8.1.4"
   }
 }

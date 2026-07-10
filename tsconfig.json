@@ -1,4 +1,4 @@
 {
   "extends": "@tsconfig/vite-react/tsconfig.json",
-  "compilerOptions": { "types": ["spotify-api"] }
+  "compilerOptions": { "types": ["spotify-api", "node"] }
 }
